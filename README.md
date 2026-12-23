@@ -8,6 +8,7 @@ those packages or any vendor SDK.
 **Status:** unpublished v0.1.0-alpha review candidate; lifecycle capability. It does not install instrumentation, collect telemetry,
 select exporters, or configure a backend. Core and applications still decide which provider adapters
 to install and wire.
+The package supports Python 3.11 through 3.14.
 
 Signal packages remain separately installable: `orbit-tracing` exports spans,
 `orbit-logging-opentelemetry` exports structured logs, and `orbit-metrics-opentelemetry` exports
