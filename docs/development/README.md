@@ -8,13 +8,25 @@ Use the checks for each language manifest present in this repository:
 
 ```bash
 python -m pip install -e '.[dev]' build
-pytest
+python -m pytest -q --ignore=tests/test_cloud_native_example.py
 ruff check src tests
 ruff format --check src tests
 mypy
+pip-audit --skip-editable --progress-spinner off
 ```
 
 Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
+
+The development extra includes the OpenTelemetry SDK because the cloud-native example test uses
+in-memory SDK exporters. The test uses local fakes and does not connect to a cloud provider or
+telemetry collector. It also imports sibling Orbit packages, so run it separately after installing
+the local `orbit-core`, `orbit-testing`, `orbit-tracing`, `orbit-logging`,
+`orbit-logging-opentelemetry`, `orbit-metrics`, `orbit-metrics-opentelemetry`, `orbit-secrets`, and
+`orbit-secrets-aws` checkouts:
+
+```bash
+python -m pytest -q tests/test_cloud_native_example.py
+```
 
 ## Contribution expectations
 

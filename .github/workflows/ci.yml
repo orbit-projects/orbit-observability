@@ -36,9 +36,12 @@ jobs:
       - name: Install package and local Orbit dependencies
         run: |
           python -m pip install --upgrade pip
+          python -m pip install 'setuptools>=84.1,<85'
           python -m pip install -e '.[dev]' build
       - name: Run tests
-        run: python -m pytest -q --cov=orbit_observability --cov-report=term-missing --cov-report=xml:coverage.xml
+        run: >-
+          python -m pytest -q --ignore=tests/test_cloud_native_example.py
+          --cov=orbit_observability --cov-report=term-missing --cov-report=xml:coverage.xml
       - name: Upload coverage report
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -52,6 +55,8 @@ jobs:
           python -m ruff format --check src tests
       - name: Check types
         run: python -m mypy
+      - name: Audit dependencies
+        run: python -m pip_audit --skip-editable --progress-spinner off
       - name: Build wheel and source distribution
         run: python -m build
 
@@ -124,4 +129,4 @@ jobs:
           python -m pip install -e ../orbit-secrets -e ../orbit-secrets-aws
           python -m pip install -e '.[dev]'
       - name: Verify secret and telemetry correlation
-        run: python examples/cloud_native.py
+        run: python -m pytest -q tests/test_cloud_native_example.py
