@@ -19,8 +19,10 @@ See the [cloud native example](examples/README.md) for secret handling and signa
 
 ## Install
 
+From the Orbit workspace root, install the package with:
+
 ```bash
-pip install orbit-observability
+python -m pip install -e ./orbit-observability
 ```
 
 ## Provider lifecycle contract
