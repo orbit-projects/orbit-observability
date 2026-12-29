@@ -14,7 +14,7 @@ logs inherit the active trace context; and Core counter/histogram observations e
 exemplars. The fake client exercises Orbit's adapter boundary only, not AWS IAM, AWS service
 behavior, or network transport.
 
-Install the Orbit packages from their workspace checkouts plus the OpenTelemetry SDK, `orbit-testing`,
-and `orbit-secrets-aws`. Run `python examples/cloud_native.py` from this repository after installing
-those dependencies. OTLP exporters can replace the in-memory exporters for a separately configured
-collector test.
+Make the Orbit packages, OpenTelemetry SDK, `orbit-testing`, and `orbit-secrets-aws` available from
+the package sources configured for development. Run `python examples/cloud_native.py` from this
+repository. OTLP exporters can replace the in-memory exporters for a separately configured collector
+check.
