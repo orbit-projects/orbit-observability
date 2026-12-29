@@ -19,10 +19,8 @@ Optional SDKs and live-service tests are described by the package README. Do not
 
 The development extra includes the OpenTelemetry SDK because the cloud-native example test uses
 in-memory SDK exporters. The test uses local fakes and does not connect to a cloud provider or
-telemetry collector. It also imports sibling Orbit packages, so run it separately after installing
-the local `orbit-core`, `orbit-testing`, `orbit-tracing`, `orbit-logging`,
-`orbit-logging-opentelemetry`, `orbit-metrics`, `orbit-metrics-opentelemetry`, `orbit-secrets`, and
-`orbit-secrets-aws` checkouts:
+telemetry collector. It imports Orbit Core, Testing, signal, and AWS Secrets packages; make those
+dependencies available from package sources configured for development before running it:
 
 ```bash
 python -m pytest -q tests/test_cloud_native_example.py
@@ -34,7 +32,7 @@ Add focused regression coverage for behavior changes. Update the README and rele
 
 ## Release readiness
 
-Before publication, align the unpublished alpha version and release state in `pyproject.toml`,
+Before release, align the version and release metadata in `pyproject.toml`,
 `CHANGELOG.md`, and release notes. Inspect the wheel and source distribution for the lifecycle API,
 license, typing marker, and dependency metadata. Keep OpenTelemetry SDK/example dependencies within
 their documented development or optional scope; the runtime lifecycle package must not install
